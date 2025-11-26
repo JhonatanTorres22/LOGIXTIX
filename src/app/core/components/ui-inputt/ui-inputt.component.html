@@ -1,0 +1,50 @@
+<mat-form-field appearance="outline" class="w-100 m-t-5" [ngClass]="classInput">
+    <mat-label>{{ label }}</mat-label>
+    <input
+    (input)="onInput($event); onInputEvent.emit( $event )"
+    (blur)="trim()"
+      
+      [readonly]="readonly" 
+      [formControl]="formControl"
+      [type]="hide ? type : hide"
+      matInput
+      [maxlength]="validator.maxLength"
+      [minlength]="validator.minLength"
+      autocomplete="off"
+      UpperCase
+      />
+      <!-- [(ngModel)]="model" -->
+    @if ( type == 'password') {
+      <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+        <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+    }
+    <mat-hint align="end" class="text-accent-500">{{ formControl?.value?.length || 0 }}/ {{ validator.maxLength }}</mat-hint>
+    
+    @if (formControl?.hasError('maxlength')) {
+      <mat-error class="mt-4">Este campo debe tener como máximo {{ validator.maxLength }} caracteres</mat-error>
+    }
+    @if (formControl?.hasError('minlength')) {
+      <mat-error class="mt-4">Este campo debe tener como mínimo {{ validator.minLength }} caracteres</mat-error>
+    }
+    @if (formControl?.hasError('required')) {
+      <mat-error class="mt-4">Este campo es obligatorio</mat-error>
+    }
+    @if (formControl?.hasError('pattern')) {
+      <mat-error class="mt-4">{{ patternErrorMessage }}</mat-error>
+    }
+    @if (formControl?.hasError('codigoDuplicado')) {
+      <mat-error class="mt-4">Esta campo está siendo duplicado</mat-error>
+    }
+    @if (formControl?.hasError('min')) {
+      <mat-error class="mt-4">El valor ingresado no puede ser menor a {{ min }} </mat-error>
+    }
+  </mat-form-field>
+  
+  
+  <!-- <mat-form-field appearance="outline" class="w-100 m-t-5" (click)="!hayUsuarioExistente && formUserAdd.value.numeroDocumento.length >= minLengthNumeroDocumento ? picker.open() : ''">
+    <mat-label>Fecha de Nacimiento</mat-label>
+    <input readonly="true" formControlName="fechaNacimiento" matInput [matDatepicker]="picker" placeholder="DD/MM/YYYY" autocomplete="off" />
+   
+    
+  </mat-form-field> -->

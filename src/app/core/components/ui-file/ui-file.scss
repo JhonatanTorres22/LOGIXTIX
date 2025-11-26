@@ -1,0 +1,15 @@
+.upload-dropzone {
+  border: 2px dashed var(--surface-border);
+  border-radius: 12px;
+  min-height: 150px;
+  max-width: 100%;
+  cursor: pointer;
+  position: relative;
+  background: var(--surface-card);
+  transition: 0.2s;
+}
+
+.upload-dropzone.dragover {
+  border-color: var(--primary-400);
+  background: var(--primary-50);
+}

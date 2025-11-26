@@ -1,0 +1,428 @@
+@use '@angular/material' as mat;
+@include mat.core();
+
+// from third party packages
+@import 'node_modules/ngx-owl-carousel-o/lib/styles/prebuilt-themes/owl.carousel.min.css';
+@import 'node_modules/ngx-owl-carousel-o/lib/styles/prebuilt-themes/owl.theme.default.min.css';
+@import 'node_modules/animate.css/animate.min.css';
+
+// quill editor
+@import 'quill/dist/quill.bubble.css';
+@import 'quill/dist/quill.snow.css';
+
+// calender
+@import 'node_modules/flatpickr/dist/flatpickr.css';
+@import 'node_modules/angular-calendar/css/angular-calendar.css';
+
+// font
+@import 'scss/fonts/fontawesome.css';
+@import 'scss/fonts/material.css';
+@import 'scss/fonts/tabler-icons.min.css';
+
+// theme setup
+@import './app/@theme/styles/theme-palette-colors.scss';
+@import './app/@theme/styles/theme-dark-palette-colors.scss';
+@import './app/@theme/styles/theme.scss';
+@include mat.all-component-typographies(theme-typography("'Inter var', sans-serif")); // theme typography
+
+// default theme
+@include mat.all-component-themes(get-light-theme($blue-theme));
+
+// generate non material classes based on theme
+.blue-theme {
+  @include generate-theme-classes($blue-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($blue-dark-theme));
+    @include generate-theme-classes($blue-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.indigo-theme {
+  @include mat.all-component-colors(get-light-theme($indigo-theme));
+  @include generate-theme-classes($indigo-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($indigo-dark-theme));
+    @include generate-theme-classes($indigo-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.purple-theme {
+  @include mat.all-component-colors(get-light-theme($purple-theme));
+  @include generate-theme-classes($purple-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($purple-dark-theme));
+    @include generate-theme-classes($purple-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.pink-theme {
+  @include mat.all-component-colors(get-light-theme($pink-theme));
+  @include generate-theme-classes($pink-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($pink-dark-theme));
+    @include generate-theme-classes($pink-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.red-theme {
+  @include mat.all-component-colors(get-light-theme($red-theme));
+  @include generate-theme-classes($red-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($red-dark-theme));
+    @include generate-theme-classes($red-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.orange-theme {
+  @include mat.all-component-colors(get-light-theme($orange-theme));
+  @include generate-theme-classes($orange-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($orange-dark-theme));
+    @include generate-theme-classes($orange-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.yellow-theme {
+  @include mat.all-component-colors(get-light-theme($yellow-theme));
+  @include generate-theme-classes($yellow-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($yellow-dark-theme));
+    @include generate-theme-classes($yellow-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.green-theme {
+  @include mat.all-component-colors(get-light-theme($green-theme));
+  @include generate-theme-classes($green-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($green-dark-theme));
+    @include generate-theme-classes($green-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.teal-theme {
+  @include mat.all-component-colors(get-light-theme($teal-theme));
+  @include generate-theme-classes($teal-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($teal-dark-theme));
+    @include generate-theme-classes($teal-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+.cyan-theme {
+  @include mat.all-component-colors(get-light-theme($cyan-theme));
+  @include generate-theme-classes($cyan-theme, false); // generate non material classes based on theme
+
+  &.dark {
+    @include mat.all-component-colors(get-dark-theme($cyan-dark-theme));
+    @include generate-theme-classes($cyan-dark-theme, true); // generate non material classes based on theme
+  }
+}
+
+// common
+@import './scss/generic';
+@import './scss/common';
+@import './scss/variables';
+
+// theme layouts
+@import './app/@theme/styles/layouts/menu';
+@import './app/@theme/styles/layouts/compact-menu.scss';
+@import './app/@theme/styles/layouts/horizontal-menu.scss';
+@import './app/@theme/styles/pages/file-manager.scss';
+@import './app/@theme/styles/pages/dashboard.scss';
+@import './app/@theme/styles/theme-mode/rtl';
+
+// grid
+@import './app/@theme/styles/grid';
+.mat-mdc-form-field-hint-wrapper, .mat-mdc-form-field-error-wrapper {
+  position: relative!important;
+  margin-top: -1.5rem!important;
+  margin-bottom: 1rem!important;
+  }
+
+  /* SCROLL */
+  .ng-scroll-content {
+    display: inline-block;
+    min-width: 100%;
+    max-width: -webkit-fill-available!important;
+  }
+
+  /* SNACKBAR INICIO */
+  .mat-simple-snackbar {
+    font-size: 1.2em;
+    color: white;
+
+  }
+
+
+  .mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled) {
+    color: #ffffff;
+    --mat-mdc-button-persistent-ripple-color: currentColor;
+    background-color: #00000040;
+    min-width: 44px;
+
+  }
+  .mdc-button {
+    min-width: 34px!important;
+  }
+
+  .cdk-overlay-container {
+    // position: fixed;
+    z-index: 1103;
+  }
+
+  div:where(.swal2-container) {
+    z-index: 1160
+  }
+  .mat-mdc-snack-bar-container .mdc-snackbar__surface {
+
+    background-color: #33333300!important;
+  }
+
+  .snackbar-error {
+    background: linear-gradient(to top, #790800, #ff1100)!important;
+  }
+
+  .snackbar-success {
+    background: linear-gradient(to top, #4c9102, #008b11)!important;
+  }
+
+  .snackbar-info {
+    background: linear-gradient(to top, #00c6ff, #0d6efd)!important;
+  }
+  .snackbar-warning {
+    background: linear-gradient(to top, #FF9800, #ef4d00)!important;
+  }
+  .snackbar-default {
+    background-color: #313131f7!important;
+  }
+
+  .mat-mdc-snack-bar-container {
+    border-radius: 6px;
+
+  }
+  /* SNACKBAR FIN */
+
+
+  /* MAT RADIO BUTTON START */
+  .mat-mdc-radio-button {
+    width: 100%!important;
+  }
+  .mdc-form-field .mat-internal-form-field {
+    width: 100%!important;
+  }
+  .mdc-label {
+    width: 100%!important;
+  }
+  /* MAT RADIO BUTTON END */
+
+  /* COLOR TEXT MODAL - START */
+  .mat-mdc-dialog-container .mdc-dialog__content {
+    color: unset!important;
+  }
+  /* COLOR TEXT MODAL - END */
+
+  /* QUILL EDITOR START */
+  .ql-editor {
+    background: white;
+  }
+  /* QUILL EDITOR END */
+
+  /* FORM FIELD START */
+  mat-form-field.small {
+    --mat-form-field-container-height: 30px!important;
+    --mat-form-field-container-vertical-padding: 8px!important;
+  }
+  .small > .mat-mdc-form-field-icon-prefix>.mat-icon, .mat-mdc-form-field-icon-suffix>.mat-icon {
+    padding: 8px!important;
+  }
+  // .mat-sm > .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex {
+  //   height: 35px !important;
+  // }
+  // .mat-sm > .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form- 
+  // field-infix  {
+  //  padding-top: 8px !important;
+  // }
+  // .mat-sm >  .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc- 
+  // floating-label {
+  //  top: 17px!important;
+  // }
+  // .mat-sm >  .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mdc-floating- 
+  // label--float-above {
+  //  top: 28px!important;
+  // }
+  // .mat-sm > .mdc-text-field--outlined .mat-mdc-form-field-infix, .mdc-text-field--no-label .mat-mdc-form-field-infix {
+  //   padding-top: 0px!important;
+  //   padding-bottom: 0px!important;
+  // }
+
+  // .mat-sm > .mdc-text-field--no-label:not(.mdc-text-field--textarea) .mat-mdc-form-field-input-control.mdc-text-field__input, .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+  //   height: 35px!important;
+  // }
+  /* FORM FIELD END*/
+/* CUSTOM STYLES END */
+
+:root {
+  --text-color:#495057;
+  --text-color-secondary:#6c757d;
+  --border-radius:6px;
+  --primary-color:#3B82F6;
+  --primary-color-text:#ffffff;
+  --surface-ground:#eff3f8;
+  --surface-section:#ffffff;
+  --surface-card:#ffffff;
+  --surface-overlay:#ffffff;
+  --surface-border:#dfe7ef;
+  --surface-hover:#f6f9fc;
+  --surface-0: #ffffff;
+  --surface-50: #FAFAFA;
+  --surface-100: #F5F5F5;
+  --surface-200: #EEEEEE;
+  --surface-300: #E0E0E0;
+  --surface-400: #BDBDBD;
+  --surface-500: #9E9E9E;
+  --surface-600: #757575;
+  --surface-700: #616161;
+  --surface-800: #424242;
+  --surface-900: #212121;
+  --blue-50:#f5f9ff;
+  --blue-100:#d0e1fd;
+  --blue-200:#abc9fb;
+  --blue-300:#85b2f9;
+  --blue-400:#609af8;
+  --blue-500:#3b82f6;
+  --blue-600:#326fd1;
+  --blue-700:#295bac;
+  --blue-800:#204887;
+  --blue-900:#183462;
+  --green-50:#f4fcf7;
+  --green-100:#caf1d8;
+  --green-200:#a0e6ba;
+  --green-300:#76db9b;
+  --green-400:#4cd07d;
+  --green-500:#22c55e;
+  --green-600:#1da750;
+  --green-700:#188a42;
+  --green-800:#136c34;
+  --green-900:#0e4f26;
+  --yellow-50:#fefbf3;
+  --yellow-100:#faedc4;
+  --yellow-200:#f6de95;
+  --yellow-300:#f2d066;
+  --yellow-400:#eec137;
+  --yellow-500:#eab308;
+  --yellow-600:#c79807;
+  --yellow-700:#a47d06;
+  --yellow-800:#816204;
+  --yellow-900:#5e4803;
+  --cyan-50:#f3fbfd;
+  --cyan-100:#c3edf5;
+  --cyan-200:#94e0ed;
+  --cyan-300:#65d2e4;
+  --cyan-400:#35c4dc;
+  --cyan-500:#06b6d4;
+  --cyan-600:#059bb4;
+  --cyan-700:#047f94;
+  --cyan-800:#036475;
+  --cyan-900:#024955;
+  --pink-50:#fef6fa;
+  --pink-100:#fad3e7;
+  --pink-200:#f7b0d3;
+  --pink-300:#f38ec0;
+  --pink-400:#f06bac;
+  --pink-500:#ec4899;
+  --pink-600:#c93d82;
+  --pink-700:#a5326b;
+  --pink-800:#822854;
+  --pink-900:#5e1d3d;
+  --indigo-50:#f7f7fe;
+  --indigo-100:#dadafc;
+  --indigo-200:#bcbdf9;
+  --indigo-300:#9ea0f6;
+  --indigo-400:#8183f4;
+  --indigo-500:#6366f1;
+  --indigo-600:#5457cd;
+  --indigo-700:#4547a9;
+  --indigo-800:#363885;
+  --indigo-900:#282960;
+  --teal-50:#f3fbfb;
+  --teal-100:#c7eeea;
+  --teal-200:#9ae0d9;
+  --teal-300:#6dd3c8;
+  --teal-400:#41c5b7;
+  --teal-500:#14b8a6;
+  --teal-600:#119c8d;
+  --teal-700:#0e8174;
+  --teal-800:#0b655b;
+  --teal-900:#084a42;
+  --orange-50:#fff8f3;
+  --orange-100:#feddc7;
+  --orange-200:#fcc39b;
+  --orange-300:#fba86f;
+  --orange-400:#fa8e42;
+  --orange-500:#f97316;
+  --orange-600:#d46213;
+  --orange-700:#ae510f;
+  --orange-800:#893f0c;
+  --orange-900:#642e09;
+  --bluegray-50:#f7f8f9;
+  --bluegray-100:#dadee3;
+  --bluegray-200:#bcc3cd;
+  --bluegray-300:#9fa9b7;
+  --bluegray-400:#818ea1;
+  --bluegray-500:#64748b;
+  --bluegray-600:#556376;
+  --bluegray-700:#465161;
+  --bluegray-800:#37404c;
+  --bluegray-900:#282e38;
+  --purple-50:#fbf7ff;
+  --purple-100:#ead6fd;
+  --purple-200:#dab6fc;
+  --purple-300:#c996fa;
+  --purple-400:#b975f9;
+  --purple-500:#a855f7;
+  --purple-600:#8f48d2;
+  --purple-700:#763cad;
+  --purple-800:#5c2f88;
+  --purple-900:#432263;
+  --red-50:#fff5f5;
+  --red-100:#ffd0ce;
+  --red-200:#ffaca7;
+  --red-300:#ff8780;
+  --red-400:#ff6259;
+  --red-500:#dc2626;  //#ff3d32 MATERIAL / WARN #dc2626
+  --red-600:#d9342b;
+  --red-700:#b32b23;
+  --red-800:#8c221c;
+  --red-900:#661814;
+  --primary-50:#f5f9ff;
+  --primary-100:#d0e1fd;
+  --primary-200:#abc9fb;
+  --primary-300:#85b2f9;
+  --primary-400:#609af8;
+  --primary-500:#3b82f6;
+  --primary-600:#326fd1;
+  --primary-700:#295bac;
+  --primary-800:#204887;
+  --primary-900:#183462;
+  --gray-50: #FAFAFA;
+  --gray-100: #F5F5F5;
+  --gray-200: #EEEEEE;
+  --gray-300: #E0E0E0;
+  --gray-400: #BDBDBD;
+  --gray-500: #9E9E9E;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+  color-scheme: light;
+} 

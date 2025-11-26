@@ -1,0 +1,54 @@
+@if (loading) {
+<ui-loading-progress-bar></ui-loading-progress-bar>
+}
+@else {
+<mat-dialog-content>
+  <form [formGroup]="formEvaluacion">
+
+   <div formArrayName="criterios">
+  @for (criterio of listCriterio(); let i = $index; track i) {
+
+    <mat-card class="mb-4 p-4" [formGroupName]="i">
+
+      <div class="flex w-full align-items-start justify-content-between mb-2">
+
+        <mat-card-title class="text-sm font-semibold leading-tight">
+          {{ criterio.nombre }}
+        </mat-card-title>
+        <div
+          class="badge-estado"
+          [ngClass]="criterio.obligatorio ? 'obligatorio' : 'opcional'">
+          {{ criterio.obligatorio ? 'OBLIGATORIO' : 'OPCIONAL' }}
+      </div>
+      </div>
+
+      <p class="text-gray-600 mb-2"> {{ criterio.detalle }}</p>
+
+      <app-ui-file formControlName="documento"></app-ui-file>
+
+      <div class="flex align-items-center gap-3 mt-3 w-full">
+        <mat-checkbox formControlName="cumple">¿Cumple?</mat-checkbox>
+
+        <ui-input
+        class="w-full"
+          label="Observación"
+          [maxlength]="8"
+          formControlName="observacion">
+        </ui-input>
+      </div>
+
+    </mat-card>
+
+  }
+</div>
+
+
+  </form>
+</mat-dialog-content>
+
+
+<mat-dialog-actions align="end">
+  <ui-button color="secondary" label="Cancelar" mat-dialog-close="cancelar" class="m-r-10"></ui-button>
+  <ui-button color="primary" label="Guardar" (click)="crear()"></ui-button>
+</mat-dialog-actions>
+}

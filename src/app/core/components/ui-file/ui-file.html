@@ -1,0 +1,47 @@
+<div
+  class="upload-dropzone flex flex-column align-items-center justify-content-center w-full"
+  (click)="!disabled && fileInput.click()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+  [class.dragover]="isDragOver"
+  [class.disabled]="disabled"
+>
+
+  <input
+    type="file"
+    #fileInput
+    hidden
+    accept="application/pdf"
+    (change)="onFileSelected($event)"
+    [disabled]="disabled"
+  />
+
+  @if (file) {
+    <canvas
+      #pdfCanvas
+      class="w-8rem h-auto border-round shadow-2"
+    ></canvas>
+
+    <span class="text-center text-700 text-sm">
+      {{ file.name }}
+    </span>
+  }
+
+  @if (!file) {
+    <div class="flex flex-column align-items-center gap-2">
+      <i class="ti ti-cloud-upload text-4xl text-500"></i>
+      <p class="m-0 text-sm text-600">Subir o arrastrar PDF</p>
+    </div>
+  }
+
+  @if (file) {
+    <ui-button
+      icon="ti ti-x"
+      color="red"
+      (click)="removeFile()"
+      [disabled]="disabled"
+    ></ui-button>
+  }
+
+</div>

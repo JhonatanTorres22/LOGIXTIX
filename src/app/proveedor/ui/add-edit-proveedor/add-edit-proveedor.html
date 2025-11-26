@@ -1,0 +1,26 @@
+<mat-dialog-content>
+    <!-- {{ proveedorSelect() | json }} -->
+    <div [formGroup]="formProveedor">
+        <ui-input label="Nombre" formControlName="nombre" [maxlength]="maxLengthNombre" [minlength]="minLengthNombre"
+            [expReg]="expRegLockNombre"
+            [patternErrorMessage]="'No debe incluir espacios al final de la palabra'"></ui-input>
+
+        <ui-input label="RUC" formControlName="ruc" [maxlength]="maxLengthRuc" [minlength]="minLength"
+            [expReg]="expRegLockRuc"
+            [patternErrorMessage]="'Solo debe inclui números, No incluir espacios al final de la palabra'"></ui-input>
+
+        <ui-input label="DIRECCION" formControlName="direccion" [maxlength]="maxLengthDireccion"
+            [minlength]="minLengthDireccion" [expReg]="expRegLockDir"
+            [patternErrorMessage]="'No debe incluir espacios de la palabra'"></ui-input>
+
+        <mat-radio-group aria-label="TIPO DE PROVEEDOR" formControlName="tipo">
+            <mat-radio-button value="PERSONA JURÍDICA">PERSONA JURÍDICA</mat-radio-button>
+            <mat-radio-button value="PERSONA NATURAL">PERSONA NATURAL</mat-radio-button>
+        </mat-radio-group>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <ui-button  color="secondary" label="Cancelar" mat-dialog-close="cancelar" class="m-r-10"></ui-button>
+    <ui-button color="primary" [label]="proveedorSelect().id == 0 ? 'Guardar' : 'Editar'" [disabled]="formProveedor.invalid" (onClick)="onSubmit()"></ui-button>
+</mat-dialog-actions>

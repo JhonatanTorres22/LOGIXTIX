@@ -1,0 +1,31 @@
+<mat-dialog-content>
+    <!-- {{ productoSelect() | json }} -->
+    <div [formGroup]="formProducto">
+        
+        <ui-input label="Nombre" formControlName="nombre" [maxlength]="maxLengthNombre" [minlength]="minLengthNombre"
+            [expReg]="expLockNombreModeloDescripcion"
+            [patternErrorMessage]="'No debe incluir espacios al final de la palabra'"></ui-input>
+
+        <ui-input label="Modelo" formControlName="modelo" [maxlength]="maxLengthModelo" [minlength]="minLengthModelo"
+            [expReg]="expLockNombreModeloDescripcion"
+            [patternErrorMessage]="'Solo debe inclui números, No incluir espacios al final de la palabra'"></ui-input>
+
+        <ui-input label="Descipción" formControlName="descripcion" [maxlength]="maxLengthDescripcion"
+            [minlength]="minLengthDescripcion" [expReg]="expLockNombreModeloDescripcion"
+            [patternErrorMessage]="'No debe incluir espacios de la palabra'"></ui-input>
+
+        <ui-input label="Unidad de Medida" formControlName="unidad" [maxlength]="maxLengthUnidad"
+            [minlength]="minLengthUnidad" [expReg]="expLockUnidad"
+            [patternErrorMessage]="'No debe incluir espacios de la palabra'"></ui-input>
+
+        <ui-input label="Precio Referencial" formControlName="precio" [maxlength]="maxLengthPrecio"
+            [minlength]="minLengthPrecio" [expReg]="expLockPrecio"
+            [patternErrorMessage]="'No debe incluir espacios de la palabra'"></ui-input>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <ui-button color="secondary" label="Cancelar" mat-dialog-close="cancelar" class="m-r-10"></ui-button>
+    <ui-button color="primary" [label]="productoSelect().id == 0 ? 'Guardar' : 'Editar'"
+        [disabled]="formProducto.invalid" (onClick)="onSubmit()"></ui-button>
+</mat-dialog-actions>

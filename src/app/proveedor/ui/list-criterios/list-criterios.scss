@@ -1,0 +1,20 @@
+.badge-estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9999px; // redondeado completo
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.obligatorio {
+  background-color: #fecaca; // rojo claro
+  color: #b91c1c; // rojo fuerte
+  border: 1px solid #fca5a5;
+}
+
+.opcional {
+  background-color: #bbf7d0; // verde claro
+  color: #166534; // verde fuerte
+  border: 1px solid #86efac;
+}

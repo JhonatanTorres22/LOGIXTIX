@@ -1,0 +1,53 @@
+
+<div class="flex flex-column justify-content-center align-items-center min-h-screen w-full pt-4 -mt-8">
+    
+    <!-- Título -->
+    <div class="flex flex-column align-items-center mb-2">
+        <h1 class="font-bold text-base m-0 text-800">SELECCIONAR ROL</h1>
+        <p class="text-sm text-600 mt-1">Elija su área y rol para continuar</p>
+    </div>
+
+  <div class="flex shadow-2 border-round overflow-hidden bg-white w-full max-w-5xl m-4 ">
+
+    <div class="flex flex-column gap-2 p-2 flex-1 border-right-1 surface-border overflow-hidden">
+      <h3 class="font-bold m-0 text-sm">MÓDULO</h3>
+
+      <div class="flex flex-column gap-1">
+        @for (data of listaModulo(); track $index) {
+            @for (modulo of data.modulo; track $index) {
+                <div (click)="selectModulo(modulo)"
+                  [ngClass]="{
+                    'bg-primary text-white': selectedModulo === modulo,
+                    'surface-card text-700 hover:surface-hover cursor-pointer': selectedModulo !== modulo
+                  }"
+                  class="p-2 border-round flex align-items-center gap-1 transition-all transition-duration-200 border-1 surface-border flex-auto min-w-0 break-words"
+                >
+                  <span class="font-semibold text-sm w-full break-words">{{ modulo.nombre }}</span>
+                </div>
+            }
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-column gap-1 p-2 flex-1 overflow-hidden">
+      <h3 class="font-bold m-0 text-sm">
+        ROL
+        <span class="text-sm">
+          {{ selectedModulo ? selectedModulo.nombre.toUpperCase() : '...' }}
+        </span>
+      </h3>
+      
+      @if (selectedModulo) {
+          <div class="flex flex-column gap-1 flex-grow-1 overflow-auto">
+            @for (rol of selectedModulo.roles; track $index) {
+                <div class="flex justify-content-between align-items-center py-1">
+                  <div class="flex align-items-center gap-1 cursor-pointer cursor-pointer" (click)="seleccionarRol(rol)">
+                    <span class="text-sm break-words">{{ rol.nombre }}</span>
+                  </div>
+                </div>
+            }
+          </div>
+      }
+    </div>
+  </div>
+</div>
