@@ -1,0 +1,26 @@
+<mat-form-field [appearance]="appearance" class="w-100 m-t-5 m-b-5" [ngClass]="classInput">
+    @if ( label ) {
+      <mat-label>{{ label }}</mat-label>
+    }
+    <mat-select [formControl]="formControl" (selectionChange)="onSelectionChange( $event )" [disabled]="readonly">
+        @for (option of options; track option) {
+
+          <mat-option [disabled]="option.disabled" [value]="option">
+            <div class="flex align-item-center">
+              @if ( image ) {
+                <img [src]="image" alt="images" class="img-fuild m-r-10 border-50 wid-35" />
+              }
+              {{ option.text }}
+            </div>
+          </mat-option>
+          <!-- {{ formControl.value }} -->
+
+        }
+    </mat-select>
+    @if (formControl?.hasError('required')) {
+      <mat-error>Este campo es obligatorio</mat-error>
+    }
+
+  </mat-form-field>
+
+<!-- {{ formControl.value | json }} -->

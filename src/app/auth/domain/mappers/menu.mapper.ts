@@ -19,7 +19,6 @@ export class MenuMapper {
   static mapMenuToNavigation(menu: Menu): NavigationItem {
     const subMenusConUrl = menu.subMenus.filter(s => s.urlSubMenu !== 'none');
 
-    // Si NO tiene submenus válidos → es ITEM
     const esCollapse = subMenusConUrl.length > 0;
 
     return {
@@ -27,7 +26,7 @@ export class MenuMapper {
       title: menu.tituloMenu,
       type: esCollapse ? 'collapse' : 'item',
       icon: menu.iconoMenu !== 'none' ? menu.iconoMenu : undefined,
-      url: !esCollapse ? `/${menu.urlMenu}` : undefined,   // si es collapse, NO lleva url
+      url: !esCollapse ? `/${menu.urlMenu}` : undefined, 
       classes: 'nav-item',
       breadcrumbs: false,
       target: false,

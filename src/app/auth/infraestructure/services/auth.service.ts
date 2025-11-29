@@ -5,6 +5,7 @@ import { environment } from "src/environments/environment";
 import { AuthData, DataModulo, DecodedToken, LoginModel } from "../../domain/models/auth.model";
 import { DataModuloRolDTO, LoginRequestDTO, LoginResponseDTO } from "../dto/auth.dto";
 import { AuthMapper } from "../../domain/mappers/auth.mappers";
+import { Router } from "@angular/router";
 
 @Injectable({
     providedIn: 'root'
@@ -15,6 +16,7 @@ export class AuthService {
     private urlListarRol: string
     private urlLogin: string
     constructor(
+        private router: Router,
         private http: HttpClient
     ) {
         this.urlApi = environment.EndPoint,
@@ -57,6 +59,17 @@ export class AuthService {
     getUserData(): DecodedToken | null {
         const decoded = localStorage.getItem('decodedToken');
         return decoded ? JSON.parse(decoded) : null;
+    }
+
+        logout() {
+        // remove user from local storage to log user out
+        localStorage.removeItem('decodedToken');
+        localStorage.removeItem('token');
+        localStorage.removeItem('app_menu');
+        // localStorage.removeItem('currentInfoDirector')
+
+        // this.auth.setCurrentUserDefault();
+        this.router.navigate(['/login']); ///authentication-1/login
     }
 
 }

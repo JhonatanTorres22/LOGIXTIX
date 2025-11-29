@@ -29,6 +29,10 @@ const routes: Routes = [
       {
         path: 'producto',
         loadChildren: () => import('./producto/producto-module').then(m => m.ProductoModule)
+      },
+      {
+        path: 'solicitud-compra',
+        loadChildren: () => import('./solicitud-compra/solicitud-compra-module').then(m => m.SolicitudCompraModule)
       }
     ]
   },
@@ -38,7 +42,7 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: '/auth/login',
+        redirectTo: '/login',
         pathMatch: 'full'
       },
       {

@@ -9,11 +9,13 @@ import { User } from '../types/user';
 
 // Import the 'map' operator from 'rxjs/operators'
 import { map } from 'rxjs/operators';
+import { AuthService } from 'src/app/auth/infraestructure/services/auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthenticationService {
   private router = inject(Router);
   private http = inject(HttpClient);
+  private auth = inject(AuthService)
 
   private currentUserSignal = signal<User | null>(null);
   isLogin: boolean = false;
@@ -56,6 +58,7 @@ export class AuthenticationService {
   }
 
   logout() {
+    this.auth.logout()
     // Remove user from local storage to log user out
     localStorage.removeItem('currentUser');
     this.isLogin = false;

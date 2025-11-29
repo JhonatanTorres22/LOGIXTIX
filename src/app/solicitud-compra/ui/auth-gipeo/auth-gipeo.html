@@ -1,0 +1,38 @@
+@if (loading) {
+<ui-loading-progress-bar></ui-loading-progress-bar>
+}
+@else {
+<mat-dialog-content>
+    <app-card [showHeader]="false" cardClass="mt-7 md:mt-0 surface-card shadow-2 border-round-xl p-6">
+
+        <div class="flex justify-content-center mb-2">
+            <img src="assets/images/logo_negro_v2.png" alt="Logo Gipeo" class="h-3rem" />
+        </div>
+
+        <div class="text-center mb-2">
+            <h4 class="font-bold text-900">INICIAR SESIÓN EN GIPEO</h4>
+        </div>
+
+        <mat-divider class="mb-4"></mat-divider>
+
+        <div [formGroup]="formGipeo" class="flex flex-column gap-4">
+
+            <ui-input classInput="small w-full" formControlName="userName" label="Usuario" [maxlength]="maxLengthDni"
+                [minlength]="minLengthDni" [expReg]="expRegLockDni"
+                [patternErrorMessage]="'Solo se permiten números'"></ui-input>
+
+            <ui-input classInput="small w-full" formControlName="password" label="Contraseña"
+                [maxlength]="maxLengthPassword" [minlength]="minLengthPassword"></ui-input>
+
+            <ui-select label="Rol" classInput="small w-full" [options]="listRol()" formControlName="rol"></ui-select>
+        </div>
+    </app-card>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <ui-button color="secondary" label="Cancelar" mat-dialog-close="cancelar" class="m-r-10"></ui-button>
+    <ui-button color="primary" label="Iniciar Sesión" [disabled]="formGipeo.invalid"
+        (onClick)="iniciarSesion()"></ui-button>
+</mat-dialog-actions>
+}

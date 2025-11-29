@@ -1,7 +1,7 @@
 // angular import
 import { CommonModule } from '@angular/common';
 import { Component, inject, output } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 // third party
 import { TranslateService } from '@ngx-translate/core';
@@ -11,6 +11,7 @@ import { NgxScrollbar } from 'src/app/@theme/components/ngx-scrollbar/ngx-scroll
 import { AuthenticationService } from 'src/app/@theme/services/authentication.service';
 import { BuyNowLinkService } from 'src/app/@theme/services/buy-now-link.service';
 import { AbleProConfig } from 'src/app/app-config';
+import { AuthService } from 'src/app/auth/infraestructure/services/auth.service';
 import { SharedModule } from 'src/app/demo/shared/shared.module';
 
 @Component({
@@ -20,15 +21,21 @@ import { SharedModule } from 'src/app/demo/shared/shared.module';
   styleUrls: ['./toolbar-right.component.scss']
 })
 export class NavRightComponent {
+
   private translate = inject(TranslateService);
   authenticationService = inject(AuthenticationService);
   buyNowLinkService = inject(BuyNowLinkService);
-
+  router = inject(Router)
+  authService = inject(AuthService)
   // public props
+  user = this.authService.getUserData()
   readonly HeaderBlur = output();
-
+  
   // constructor
   constructor() {
+    console.log(this.user,'user');
+    
+    // private router: Router,
     const translate = this.translate;
     translate.setDefaultLang(AbleProConfig.i18n);
   }
@@ -44,8 +51,12 @@ export class NavRightComponent {
   }
 
   // user Logout
-  logout() {
-    this.authenticationService.logout();
+  // logout() {
+  //   this.authenticationService.logout();
+  // }
+    logout() {
+    this.router.navigate(['/login/logout']);
+    // this.authenticationService.logout();
   }
 
   cards = [
@@ -94,4 +105,6 @@ export class NavRightComponent {
       img: 'assets/images/layout/img-announcement-4.png'
     }
   ];
+
+  
 }
